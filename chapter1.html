@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRACTURE BORN — Chapter 1: The Broken Gate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@700&family=Noto+Sans+JP:wght@400;700;900&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    /* ── GLOBAL RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --panel:   #181818;
+      --border:  #2a2a2a;
+      --white:   #f0f0f0;
+      --dim:     #888;
+      --blue:    #1a90ff;
+      --blue-glow: rgba(26,144,255,0.35);
+      --red:     #e82020;
+      --red-glow:  rgba(232,32,32,0.4);
+      --purple:  #7b2fff;
+      --gold:    #f5c518;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Noto Sans JP', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ── HALFTONE TEXTURE (screen tone effect) ──────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 6px 6px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── TOP NAV / TITLE BAR ────────────────────────────── */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      border-bottom: 2px solid var(--blue);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+    }
+    .top-bar .series-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      letter-spacing: 4px;
+      color: var(--white);
+      text-shadow: 0 0 20px var(--blue-glow);
+    }
+    .top-bar .chapter-label {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+    .back-link {
+      color: var(--dim);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--blue); }
+
+    /* ── CHAPTER SPLASH ─────────────────────────────────── */
+    .splash {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a0a0a 0%, #050515 60%, #000 100%);
+    }
+    .splash-bg-lines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 18px,
+        rgba(26,144,255,0.04) 18px,
+        rgba(26,144,255,0.04) 20px
+      );
+      pointer-events: none;
+    }
+    .splash-crack {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .crack-line {
+      position: absolute;
+      background: linear-gradient(to bottom, transparent 0%, var(--blue) 45%, transparent 100%);
+      opacity: 0.2;
+    }
+    .crack-line:nth-child(1) { width: 2px; height: 80%; top: 10%; left: 45%; transform: rotate(-3deg); }
+    .crack-line:nth-child(2) { width: 1px; height: 60%; top: 20%; left: 47%; transform: rotate(5deg); }
+    .crack-line:nth-child(3) { width: 2px; height: 70%; top: 15%; left: 42%; transform: rotate(8deg); }
+    .crack-line:nth-child(4) { width: 1px; height: 50%; top: 30%; left: 55%; transform: rotate(-10deg); }
+
+    .splash-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .series-badge {
+      display: inline-block;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-size: 0.6rem;
+      letter-spacing: 6px;
+      padding: 4px 16px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+    .splash-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(4rem, 15vw, 9rem);
+      letter-spacing: 6px;
+      line-height: 1;
+      color: var(--white);
+      text-shadow:
+        0 0 40px var(--blue-glow),
+        0 0 80px rgba(26,144,255,0.15),
+        4px 4px 0 #000;
+      margin-bottom: 8px;
+    }
+    .splash-subtitle {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+      letter-spacing: 12px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .chapter-title-block {
+      margin-top: 16px;
+    }
+    .chapter-num {
+      font-size: 0.65rem;
+      letter-spacing: 8px;
+      color: var(--dim);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .chapter-name {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--dim);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: float 2s ease-in-out infinite;
+      z-index: 2;
+    }
+    .scroll-arrow { font-size: 1.2rem; }
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── MAIN MANGA WRAPPER ──────────────────────────────── */
+    .manga-reader {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 16px 80px;
+    }
+
+    /* ── PANEL PRIMITIVES ────────────────────────────────── */
+    .panel {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 4px 4px;
+      pointer-events: none;
+    }
+    .panel-inner {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    /* ── PANEL GRID LAYOUTS ──────────────────────────────── */
+    .pg { margin-bottom: 6px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Layout: single full-width */
+    .layout-full .panel { height: 420px; }
+
+    /* Layout: two equal columns */
+    .layout-half { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .layout-half .panel { height: 300px; }
+
+    /* Layout: big left + small right stack */
+    .layout-big-left { display: grid; grid-template-columns: 3fr 2fr; gap: 6px; }
+    .layout-big-left .panel:first-child { height: 400px; }
+    .layout-big-left .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .layout-big-left .col-stack .panel { flex: 1; }
+
+    /* Layout: top wide + bottom two */
+    .layout-top-wide { display: flex; flex-direction: column; gap: 6px; }
+    .layout-top-wide .top { height: 320px; }
+    .layout-top-wide .bottom-row { display: grid; grid-template-columns: 2fr 3fr; gap: 6px; }
+    .layout-top-wide .bottom-row .panel { height: 260px; }
+
+    /* Layout: three even */
+    .layout-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .layout-three .panel { height: 260px; }
+
+    /* Layout: big right */
+    .layout-big-right { display: grid; grid-template-columns: 2fr 3fr; gap: 6px; }
+    .layout-big-right .col-stack { display: flex; flex-direction: column; gap: 6px; }
+    .layout-big-right .col-stack .panel { flex: 1; }
+    .layout-big-right .panel.main { height: 380px; }
+
+    /* Layout: diagonal slash (use clip-path) */
+    .layout-slash { display: grid; grid-template-columns: 1fr 1fr; gap: 0; position: relative; height: 360px; overflow: hidden; }
+    .layout-slash .panel { height: 360px; border: none; }
+    .layout-slash .panel:first-child { clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%); margin-right: -30px; z-index: 2; }
+    .layout-slash .panel:last-child  { clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); margin-left: -30px; }
+
+    /* ── SCENE ILLUSTRATIONS (pure CSS) ─────────────────── */
+    .scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* City night skyline */
+    .scene-city {
+      background: linear-gradient(180deg, #050510 0%, #0a0a1a 50%, #111 100%);
+    }
+    .scene-city .building {
+      position: absolute;
+      bottom: 0;
+      background: #0d0d0d;
+      border-top: 1px solid #1a1a2e;
+    }
+    .scene-city .window {
+      position: absolute;
+      background: rgba(245,197,24,0.6);
+      width: 3px; height: 4px;
+      box-shadow: 0 0 4px rgba(245,197,24,0.8);
+    }
+    .scene-city .moon {
+      position: absolute;
+      top: 18%;
+      right: 20%;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff 0%, #ccc 100%);
+      box-shadow: 0 0 30px rgba(200,220,255,0.4);
+    }
+    .scene-city .crack-portal {
+      position: absolute;
+      top: 25%;
+      left: 38%;
+      width: 80px;
+      height: 110px;
+      background: radial-gradient(ellipse at center, rgba(26,144,255,0.9) 0%, rgba(123,47,255,0.7) 40%, transparent 80%);
+      clip-path: polygon(50% 0%, 65% 20%, 100% 35%, 80% 55%, 90% 100%, 50% 75%, 10% 100%, 20% 55%, 0% 35%, 35% 20%);
+      animation: portalPulse 3s ease-in-out infinite;
+      box-shadow: 0 0 40px var(--blue-glow);
+    }
+    @keyframes portalPulse {
+      0%, 100% { opacity: 0.8; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.08); }
+    }
+
+    /* Dungeon entrance */
+    .scene-dungeon {
+      background: linear-gradient(180deg, #020208 0%, #07070f 100%);
+    }
+    .scene-dungeon .arch {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 75%;
+      border-radius: 50% 50% 0 0;
+      background: #000;
+      box-shadow: inset 0 0 40px rgba(26,144,255,0.15), 0 0 60px rgba(26,144,255,0.1);
+      border: 2px solid rgba(26,144,255,0.3);
+      border-bottom: none;
+    }
+    .scene-dungeon .glyph {
+      position: absolute;
+      font-size: 0.6rem;
+      color: rgba(26,144,255,0.4);
+      font-family: 'Bangers', cursive;
+    }
+
+    /* Figure silhouette – protagonist */
+    .scene-figure {
+      background: linear-gradient(180deg, #06060f 0%, #0e0e1a 100%);
+    }
+    .scene-figure .figure-body {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .scene-figure .head {
+      width: 28px; height: 32px;
+      background: #111;
+      border-radius: 50%;
+      margin: 0 auto;
+      border: 1px solid #333;
+    }
+    .scene-figure .body-silhouette {
+      width: 44px; height: 70px;
+      background: linear-gradient(180deg, #111 0%, #090909 100%);
+      margin: 0 auto;
+      border: 1px solid #222;
+      border-top: none;
+    }
+    .scene-figure .shadow {
+      position: absolute;
+      bottom: 16%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 12px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.8), transparent 70%);
+    }
+    .scene-figure .aura {
+      position: absolute;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px; height: 160px;
+      background: radial-gradient(ellipse at 50% 80%, rgba(26,144,255,0.15) 0%, transparent 70%);
+    }
+
+    /* Flashback / memory panel */
+    .scene-memory {
+      background: linear-gradient(180deg, #1a0a0a 0%, #120000 100%);
+    }
+    .scene-memory .memory-overlay {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(255,0,0,0.04) 3px,
+        rgba(255,0,0,0.04) 4px
+      );
+    }
+
+    /* Speed lines for action */
+    .scene-action {
+      background: #0a0a0a;
+    }
+    .speed-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .speed-line {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200%;
+      height: 1px;
+      background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.12) 50%, transparent 100%);
+      transform-origin: 0 0;
+    }
+
+    /* Monster shadow silhouette */
+    .scene-monster {
+      background: radial-gradient(ellipse at 50% 30%, #0d0510 0%, #030003 100%);
+    }
+    .scene-monster .monster-shape {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 70%;
+      background: #000;
+      clip-path: polygon(50% 0%, 80% 15%, 100% 40%, 85% 60%, 100% 80%, 70% 100%, 50% 85%, 30% 100%, 0% 80%, 15% 60%, 0% 40%, 20% 15%);
+      filter: drop-shadow(0 0 20px rgba(123,47,255,0.5));
+    }
+    .scene-monster .eye {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 12px var(--red-glow), 0 0 24px var(--red-glow);
+      animation: eyeFlicker 2.5s ease-in-out infinite;
+    }
+    @keyframes eyeFlicker {
+      0%, 80%, 100% { opacity: 1; }
+      85%           { opacity: 0.3; }
+      90%           { opacity: 1; }
+      95%           { opacity: 0.5; }
+    }
+
+    /* ── TEXT ELEMENTS ───────────────────────────────────── */
+
+    /* Narration box */
+    .narration {
+      background: rgba(10,10,10,0.92);
+      border-left: 3px solid var(--blue);
+      padding: 10px 14px;
+      font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+      color: var(--white);
+      position: relative;
+      z-index: 10;
+      max-width: 90%;
+    }
+    .narration.top { margin-bottom: auto; align-self: flex-start; }
+    .narration.bottom { margin-top: auto; align-self: flex-start; }
+    .narration.right { align-self: flex-end; border-left: none; border-right: 3px solid var(--blue); }
+    .narration.center { align-self: center; text-align: center; border-left: none; border: 1px solid var(--blue); max-width: 80%; }
+
+    /* Speech bubble */
+    .bubble {
+      position: relative;
+      background: var(--white);
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 2px solid #000;
+      font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+      font-weight: 900;
+      line-height: 1.4;
+      z-index: 10;
+      max-width: 85%;
+      display: inline-block;
+    }
+    .bubble::after {
+      content: '';
+      position: absolute;
+      border: 10px solid transparent;
+      border-top-color: #000;
+    }
+    .bubble.bottom-left::after  { top: 100%; left: 20px; border-top-color: #000; }
+    .bubble.bottom-right::after { top: 100%; right: 20px; border-top-color: #000; }
+    .bubble.top-left::after     { bottom: 100%; left: 20px; border-bottom-color: #000; border-top-color: transparent; }
+    .bubble.shout {
+      border-radius: 0;
+      clip-path: polygon(0 10%, 5% 0, 95% 0, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0 90%);
+    }
+    .bubble.shout::after { display: none; }
+    .bubble.thought {
+      border-radius: 50%;
+      border-style: dashed;
+      padding: 14px 20px;
+    }
+    .bubble.thought::after { display: none; }
+
+    /* Dark bubble (for system/ominous messages) */
+    .bubble.dark {
+      background: #000;
+      color: var(--blue);
+      border-color: var(--blue);
+      box-shadow: 0 0 16px var(--blue-glow), inset 0 0 12px rgba(26,144,255,0.1);
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 1px;
+    }
+    .bubble.dark::after { border-top-color: var(--blue); }
+
+    /* System notification box */
+    .system-box {
+      position: relative;
+      z-index: 10;
+      background: rgba(0,0,0,0.9);
+      border: 1px solid var(--blue);
+      padding: 14px 18px;
+      max-width: 88%;
+      margin: 0 auto;
+      box-shadow: 0 0 24px var(--blue-glow), inset 0 0 16px rgba(26,144,255,0.05);
+    }
+    .system-box .sys-header {
+      font-size: 0.55rem;
+      letter-spacing: 6px;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(26,144,255,0.3);
+      padding-bottom: 4px;
+    }
+    .system-box .sys-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      letter-spacing: 1px;
+      color: var(--white);
+      line-height: 1.6;
+    }
+    .system-box .sys-text strong { color: var(--gold); }
+    .system-box .sys-text .red { color: var(--red); }
+
+    /* SFX / sound effect text */
+    .sfx {
+      font-family: 'Bangers', cursive;
+      position: absolute;
+      z-index: 10;
+      letter-spacing: 4px;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+    .sfx.blue {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--blue);
+      text-shadow: 0 0 20px var(--blue-glow);
+    }
+    .sfx.red {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--red);
+      text-shadow: 0 0 20px var(--red-glow);
+    }
+    .sfx.white {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--white);
+    }
+
+    /* ── PAGE SEPARATOR ──────────────────────────────────── */
+    .page-break {
+      text-align: center;
+      margin: 32px 0 20px;
+      position: relative;
+    }
+    .page-break::before, .page-break::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 38%;
+      height: 1px;
+      background: linear-gradient(to var(--d, right), transparent, var(--border));
+    }
+    .page-break::before { left: 0; --d: right; }
+    .page-break::after  { right: 0; --d: left; }
+    .page-break span {
+      font-size: 0.55rem;
+      letter-spacing: 6px;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+
+    /* ── CHAPTER HEADER CARD ─────────────────────────────── */
+    .chapter-header-card {
+      border: 1px solid var(--border);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chc-label {
+      font-size: 0.55rem;
+      letter-spacing: 8px;
+      color: var(--blue);
+      text-transform: uppercase;
+    }
+    .chc-title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+    .chc-tagline {
+      font-size: 0.75rem;
+      color: var(--dim);
+      letter-spacing: 2px;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    .manga-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .manga-footer .series-title-foot {
+      font-family: 'Bangers', cursive;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 6px;
+      display: block;
+      margin-bottom: 8px;
+      text-shadow: 0 0 20px var(--blue-glow);
+    }
+    .next-chapter-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 36px;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .next-chapter-btn:hover {
+      background: rgba(26,144,255,0.1);
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .layout-slash { height: auto; display: flex; flex-direction: column; }
+      .layout-slash .panel { clip-path: none !important; margin: 0 !important; height: 260px; }
+      .layout-big-left,
+      .layout-big-right,
+      .layout-half { grid-template-columns: 1fr; }
+      .layout-big-left .panel:first-child,
+      .layout-big-right .panel.main { height: 300px; }
+      .layout-big-left .col-stack .panel,
+      .layout-big-right .col-stack .panel { height: 220px; }
+      .layout-half .panel { height: 240px; }
+      .layout-three { grid-template-columns: 1fr 1fr; }
+      .layout-top-wide .bottom-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── TOP BAR ──────────────────────────────────────── -->
+<header class="top-bar">
+  <div>
+    <div class="series-title">FRACTURE&nbsp;BORN</div>
+    <div class="chapter-label">Chapter 01 — The Broken Gate</div>
+  </div>
+  <a href="index.html" class="back-link">← Home</a>
+</header>
+
+<!-- ── SPLASH PAGE ──────────────────────────────────── -->
+<section class="splash">
+  <div class="splash-bg-lines"></div>
+  <div class="splash-crack">
+    <div class="crack-line"></div>
+    <div class="crack-line"></div>
+    <div class="crack-line"></div>
+    <div class="crack-line"></div>
+  </div>
+  <div class="splash-content">
+    <div class="series-badge">Fracture Born</div>
+    <h1 class="splash-title">CHAPTER<br>01</h1>
+    <p class="splash-subtitle">The&nbsp;&nbsp;Broken&nbsp;&nbsp;Gate</p>
+    <div class="chapter-title-block">
+      <span class="chapter-num">Volume 1 — Origin Arc</span>
+      <div class="chapter-name">"Some men break at the threshold.<br>Others become the fracture."</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span class="scroll-arrow">↓</span>
+    <span>Scroll to read</span>
+  </div>
+</section>
+
+<!-- ── MANGA READER ──────────────────────────────────── -->
+<main class="manga-reader">
+
+  <!-- ── PAGE 1 ──────────────────── -->
+  <div class="chapter-header-card">
+    <div class="chc-label">Origin Arc — Chapter 01</div>
+    <div class="chc-title">THE BROKEN GATE</div>
+    <div class="chc-tagline">Ten years ago, the Gates appeared. Only Hunters can close them. Kai Nora cannot.</div>
+  </div>
+
+  <div class="pg layout-full">
+    <div class="panel">
+      <!-- Night city skyline -->
+      <div class="scene scene-city">
+        <div class="moon"></div>
+        <!-- Buildings -->
+        <div class="building" style="width:6%;height:35%;left:3%"><div class="window" style="top:20%;left:30%"></div><div class="window" style="top:40%;left:60%"></div></div>
+        <div class="building" style="width:9%;height:55%;left:8%"><div class="window" style="top:15%;left:20%"></div><div class="window" style="top:30%;left:55%"></div><div class="window" style="top:50%;left:30%"></div></div>
+        <div class="building" style="width:5%;height:28%;left:17%"></div>
+        <div class="building" style="width:11%;height:62%;left:22%"><div class="window" style="top:10%;left:30%"></div><div class="window" style="top:25%;left:60%"></div><div class="window" style="top:40%;left:20%"></div></div>
+        <div class="building" style="width:7%;height:42%;left:33%"></div>
+        <div class="building" style="width:14%;height:70%;left:40%"><div class="window" style="top:8%;left:25%"></div><div class="window" style="top:20%;left:55%"></div><div class="window" style="top:35%;left:35%"></div><div class="window" style="top:50%;left:65%"></div></div>
+        <div class="building" style="width:8%;height:45%;left:54%"></div>
+        <div class="building" style="width:10%;height:58%;left:62%"><div class="window" style="top:15%;left:40%"></div><div class="window" style="top:35%;left:20%"></div></div>
+        <div class="building" style="width:6%;height:38%;left:72%"></div>
+        <div class="building" style="width:12%;height:65%;left:78%"><div class="window" style="top:12%;left:30%"></div><div class="window" style="top:28%;left:60%"></div></div>
+        <div class="building" style="width:8%;height:40%;left:90%"></div>
+        <div class="crack-portal"></div>
+      </div>
+      <div class="panel-inner">
+        <div class="narration top">Year 2031. Seoul. The 47th Fracture Gate has opened above Mapo District.</div>
+        <div class="narration bottom">Evacuation is complete. Hunters have been deployed. All citizens are advised to stay clear of the affected zone.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 02</span></div>
+
+  <!-- ── PAGE 2 ──────────────────── -->
+  <div class="pg layout-big-left">
+    <!-- Left main panel — Protagonist from behind -->
+    <div class="panel">
+      <div class="scene scene-figure">
+        <div class="aura"></div>
+        <div class="figure-body">
+          <div class="head"></div>
+          <div class="body-silhouette"></div>
+        </div>
+        <div class="shadow"></div>
+        <!-- Speed lines from background -->
+        <div class="speed-lines">
+          <div class="speed-line" style="transform: rotate(5deg)"></div>
+          <div class="speed-line" style="transform: rotate(10deg)"></div>
+          <div class="speed-line" style="transform: rotate(-5deg)"></div>
+          <div class="speed-line" style="transform: rotate(15deg)"></div>
+          <div class="speed-line" style="transform: rotate(-15deg)"></div>
+          <div class="speed-line" style="transform: rotate(20deg)"></div>
+        </div>
+      </div>
+      <div class="panel-inner">
+        <div class="narration top">KAI NORA<br><span style="font-size:0.65em;color:var(--dim);letter-spacing:3px">Age 22 — E-Rank Applicant — No active Ability</span></div>
+      </div>
+    </div>
+    <!-- Right column stack -->
+    <div class="col-stack">
+      <div class="panel">
+        <div class="scene" style="background:var(--dark)">
+          <div class="speed-lines">
+            <div class="speed-line" style="transform:rotate(2deg)"></div>
+            <div class="speed-line" style="transform:rotate(-8deg)"></div>
+          </div>
+        </div>
+        <div class="panel-inner" style="justify-content:center;align-items:center">
+          <div class="bubble bottom-left">What are you doing here, kid? Civilians aren't allowed past the barrier.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="scene" style="background:#0a0a12"></div>
+        <div class="panel-inner" style="justify-content:center;align-items:flex-end">
+          <div class="bubble bottom-right" style="background:#111;color:var(--dim);border-color:#333">…I know. I'm just watching.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 03</span></div>
+
+  <!-- ── PAGE 3 ──────────────────── -->
+  <div class="pg layout-top-wide">
+    <!-- Top panel — Gate looms -->
+    <div class="panel top">
+      <div class="scene scene-dungeon">
+        <div class="arch">
+          <!-- Glyph decorations around the arch -->
+          <div class="glyph" style="top:10%;left:10%">⌗</div>
+          <div class="glyph" style="top:20%;right:10%">⌗</div>
+          <div class="glyph" style="top:40%;left:5%">◈</div>
+          <div class="glyph" style="top:40%;right:5%">◈</div>
+        </div>
+        <!-- Blue energy inside arch -->
+        <div style="position:absolute;left:50%;top:15%;transform:translateX(-50%);width:30%;height:55%;background:radial-gradient(ellipse, rgba(26,144,255,0.5) 0%, transparent 70%);border-radius:50% 50% 0 0;animation:portalPulse 2s ease-in-out infinite"></div>
+      </div>
+      <div class="panel-inner">
+        <div class="narration top">The Gate vibrated at a frequency only Hunters could register with their Mana Sense.</div>
+        <div class="narration bottom right">Kai had no Mana Sense. He just saw the light — and felt his chest hollow out.</div>
+      </div>
+    </div>
+    <!-- Bottom row -->
+    <div class="bottom-row">
+      <div class="panel">
+        <div class="scene" style="background:linear-gradient(160deg,#0d0d0d,#0a0010)"></div>
+        <div class="panel-inner" style="justify-content:flex-start">
+          <div class="narration top" style="border-color:var(--red)">Internal monologue</div>
+          <div class="narration bottom" style="border-color:var(--red);color:#ddd">Three times. I've failed the Assessment three times. E-Rank. No ability. No future as a Hunter.</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="scene scene-memory">
+          <div class="memory-overlay"></div>
+        </div>
+        <div class="panel-inner" style="justify-content:center;align-items:center">
+          <div class="bubble thought" style="text-align:center;font-style:italic;color:#555;border-color:#555">
+            My father never came back from a Gate like this one…
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 04</span></div>
+
+  <!-- ── PAGE 4 ──────────────────── -->
+  <div class="pg layout-slash">
+    <!-- Left panel — Gate cracks further -->
+    <div class="panel">
+      <div class="scene" style="background:radial-gradient(ellipse at 60% 40%,#050520 0%,#000 100%)">
+        <div style="position:absolute;top:25%;left:45%;width:60px;height:80px;background:conic-gradient(var(--blue),var(--purple),var(--blue));clip-path:polygon(50%0%,65%20%,100%35%,80%55%,90%100%,50%75%,10%100%,20%55%,0%35%,35%20%);opacity:0.7;animation:portalPulse 1.5s ease-in-out infinite;box-shadow:0 0 30px var(--blue-glow)"></div>
+      </div>
+      <div class="panel-inner">
+        <div class="sfx blue" style="top:15%;right:10%;font-size:2rem;transform:rotate(-8deg)">CRACK</div>
+      </div>
+    </div>
+    <!-- Right panel — Hunters react -->
+    <div class="panel">
+      <div class="scene" style="background:#090909">
+        <div class="speed-lines">
+          <div class="speed-line" style="transform:rotate(3deg)"></div>
+          <div class="speed-line" style="transform:rotate(-4deg)"></div>
+          <div class="speed-line" style="transform:rotate(7deg)"></div>
+        </div>
+      </div>
+      <div class="panel-inner" style="justify-content:flex-start">
+        <div class="bubble bottom-right shout" style="font-size:0.9rem">THE GATE IS FRACTURING! LEVEL 4 BREAK — EVERYONE PULL BACK!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 05</span></div>
+
+  <!-- ── PAGE 5 ──────────────────── -->
+  <div class="pg layout-three">
+    <div class="panel">
+      <div class="scene" style="background:#07070f">
+        <div class="speed-lines">
+          <div class="speed-line" style="transform:rotate(-15deg)"></div>
+          <div class="speed-line" style="transform:rotate(-10deg)"></div>
+          <div class="speed-line" style="transform:rotate(-20deg)"></div>
+        </div>
+      </div>
+      <div class="panel-inner" style="justify-content:center;align-items:center">
+        <div class="bubble bottom-left">MOVE! Get the civilians further back!</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="scene scene-figure">
+        <div class="figure-body" style="bottom:30%">
+          <div class="head"></div>
+          <div class="body-silhouette"></div>
+        </div>
+      </div>
+      <div class="panel-inner" style="justify-content:flex-start">
+        <div class="narration top" style="border-color:var(--red)">Kai's feet didn't move.</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="scene" style="background:radial-gradient(ellipse at 50% 20%,rgba(26,144,255,0.3) 0%,#000 60%)"></div>
+      <div class="panel-inner" style="justify-content:center;align-items:center">
+        <div class="sfx blue" style="position:relative;font-size:3rem;text-align:center">BOOM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 06</span></div>
+
+  <!-- ── PAGE 6 ──────────────────── -->
+  <div class="pg layout-full">
+    <div class="panel">
+      <div class="scene scene-monster">
+        <div class="monster-shape"></div>
+        <div class="eye" style="width:14px;height:14px;top:28%;left:43%"></div>
+        <div class="eye" style="width:10px;height:10px;top:30%;left:56%;animation-delay:0.4s"></div>
+        <!-- Purple ambient glow on ground -->
+        <div style="position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:70%;height:20px;background:radial-gradient(ellipse,rgba(123,47,255,0.4),transparent 70%)"></div>
+      </div>
+      <div class="panel-inner">
+        <div class="narration top">A Gate-Breach. Class A minimum. Something had crawled through from the other side.</div>
+        <div class="sfx red" style="top:12%;left:50%;transform:translateX(-50%) rotate(-3deg);font-size:clamp(1.8rem,5vw,3rem)">RRROOOAAAR</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 07</span></div>
+
+  <!-- ── PAGE 7 ──────────────────── -->
+  <div class="pg layout-big-right">
+    <div class="col-stack">
+      <div class="panel">
+        <div class="scene" style="background:#080808">
+          <div class="speed-lines">
+            <div class="speed-line" style="transform:rotate(10deg)"></div>
+            <div class="speed-line" style="transform:rotate(5deg)"></div>
+          </div>
+        </div>
+        <div class="panel-inner" style="justify-content:center">
+          <div class="bubble bottom-right" style="font-size:0.75rem">All Hunters are down — it's an apex class. We can't hold it!</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="scene" style="background:#050505"></div>
+        <div class="panel-inner" style="justify-content:center">
+          <div class="bubble bottom-left" style="font-size:0.75rem">Where is KAI?! The barrier is completely gone—</div>
+        </div>
+      </div>
+    </div>
+    <!-- Main right panel — Kai steps forward -->
+    <div class="panel main">
+      <div class="scene scene-figure">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(26,144,255,0.2) 0%,transparent 60%)"></div>
+        <div class="aura" style="width:150px;height:200px;bottom:18%"></div>
+        <div class="figure-body" style="bottom:22%">
+          <div class="head" style="width:34px;height:38px"></div>
+          <div class="body-silhouette" style="width:50px;height:80px"></div>
+        </div>
+        <div class="shadow" style="width:100px"></div>
+      </div>
+      <div class="panel-inner">
+        <div class="narration top" style="border-color:var(--red);color:#ddd">He didn't know why his legs carried him forward. But they did.</div>
+        <div class="sfx white" style="position:relative;font-size:1.2rem;letter-spacing:6px;-webkit-text-stroke:1px var(--dim)">…step.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 08</span></div>
+
+  <!-- ── PAGE 8 — System notification spreads ──────── -->
+  <div class="pg layout-full">
+    <div class="panel" style="min-height:380px">
+      <div class="scene" style="background:radial-gradient(ellipse at 50% 50%,#030318 0%,#000 100%)">
+        <!-- Geometric grid lines emanating from center -->
+        <div style="position:absolute;inset:0;background:
+          linear-gradient(90deg,transparent 49.5%,rgba(26,144,255,0.08) 49.5%,rgba(26,144,255,0.08) 50.5%,transparent 50.5%),
+          linear-gradient(0deg,transparent 49.5%,rgba(26,144,255,0.08) 49.5%,rgba(26,144,255,0.08) 50.5%,transparent 50.5%)
+        "></div>
+        <!-- Concentric circles -->
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;border:1px solid rgba(26,144,255,0.2)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;border-radius:50%;border:1px solid rgba(26,144,255,0.1)"></div>
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;border-radius:50%;border:2px solid rgba(26,144,255,0.6);box-shadow:0 0 30px var(--blue-glow),inset 0 0 20px rgba(26,144,255,0.3)"></div>
+      </div>
+      <div class="panel-inner" style="justify-content:center;align-items:center;gap:12px">
+        <div class="system-box" style="width:100%;max-width:520px">
+          <div class="sys-header">⬡ System Notification ⬡</div>
+          <div class="sys-text">
+            A <strong>Fracture Condition</strong> has been detected in Subject: <strong>KAI NORA</strong>.<br><br>
+            Status: <strong class="red">CRITICAL ANOMALY — GATE RESONANCE ACHIEVED</strong><br><br>
+            An <strong>Ability Seed</strong> has been planted.<br>
+            Classification: <strong>[UNKNOWN]</strong><br><br>
+            <span style="font-size:0.65em;color:var(--dim);letter-spacing:4px">DO YOU ACCEPT THE TRIAL?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 09</span></div>
+
+  <!-- ── PAGE 9 ──────────────────── -->
+  <div class="pg layout-half">
+    <div class="panel">
+      <div class="scene" style="background:#07070e">
+        <div style="position:absolute;inset:0;background:repeating-conic-gradient(rgba(26,144,255,0.04) 0deg 15deg,transparent 15deg 30deg)"></div>
+      </div>
+      <div class="panel-inner" style="justify-content:center;align-items:center">
+        <div class="narration center" style="background:transparent;border:1px solid rgba(255,255,255,0.1);color:#ccc;font-style:italic">
+          What… is this?<br>Is someone speaking inside my head?
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="scene" style="background:#000;overflow:visible">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bangers',cursive;font-size:clamp(2rem,6vw,4rem);color:transparent;-webkit-text-stroke:2px var(--blue);text-shadow:0 0 40px var(--blue-glow);white-space:nowrap;letter-spacing:6px;animation:portalPulse 2s ease-in-out infinite">YES.</div>
+      </div>
+      <div class="panel-inner">
+        <div class="bubble dark bottom-left">The System has chosen you, Kai Nora. This is not a question you get to refuse.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>Page 10</span></div>
+
+  <!-- ── PAGE 10 — Climax spread ───────────────────── -->
+  <div class="pg layout-full">
+    <div class="panel" style="min-height:500px">
+      <div class="scene" style="background:#000">
+        <!-- Explosive light from protagonist -->
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,rgba(26,144,255,0.5) 0%,rgba(26,144,255,0.15) 25%,transparent 60%)"></div>
+        <!-- Speed lines radiating outward -->
+        <div class="speed-lines">
+          <div class="speed-line" style="transform:rotate(0deg)"></div>
+          <div class="speed-line" style="transform:rotate(20deg)"></div>
+          <div class="speed-line" style="transform:rotate(40deg)"></div>
+          <div class="speed-line" style="transform:rotate(60deg)"></div>
+          <div class="speed-line" style="transform:rotate(80deg)"></div>
+          <div class="speed-line" style="transform:rotate(100deg)"></div>
+          <div class="speed-line" style="transform:rotate(120deg)"></div>
+          <div class="speed-line" style="transform:rotate(140deg)"></div>
+          <div class="speed-line" style="transform:rotate(160deg)"></div>
+        </div>
+        <!-- Figure with glow -->
+        <div style="position:absolute;bottom:15%;left:50%;transform:translateX(-50%)">
+          <div style="width:40px;height:44px;background:#111;border-radius:50%;margin:0 auto;border:1px solid #333;box-shadow:0 0 30px var(--blue-glow)"></div>
+          <div style="width:60px;height:90px;background:linear-gradient(180deg,#111,#090909);margin:0 auto;border:1px solid #222;box-shadow:0 0 50px var(--blue-glow)"></div>
+        </div>
+        <!-- Crack lines in air around figure -->
+        <div style="position:absolute;bottom:38%;left:30%;width:2px;height:80px;background:linear-gradient(to bottom,transparent,var(--blue),transparent);transform:rotate(-20deg);opacity:0.6"></div>
+        <div style="position:absolute;bottom:40%;right:28%;width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--blue),transparent);transform:rotate(15deg);opacity:0.5"></div>
+        <div style="position:absolute;bottom:45%;left:38%;width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--purple),transparent);transform:rotate(-35deg);opacity:0.4"></div>
+      </div>
+      <div class="panel-inner" style="justify-content:space-between">
+        <div class="narration top" style="border-color:var(--blue)">Something inside his chest shattered — and then ignited.</div>
+        <div style="text-align:center;margin:auto">
+          <div style="font-family:'Bangers',cursive;font-size:clamp(2.5rem,8vw,5rem);color:transparent;-webkit-text-stroke:3px var(--blue);text-shadow:0 0 60px var(--blue-glow),0 0 100px rgba(26,144,255,0.3);letter-spacing:8px;line-height:1">ABILITY<br>UNLOCKED</div>
+        </div>
+        <div class="system-box" style="margin-bottom:0">
+          <div class="sys-header">⬡ Ability Registered ⬡</div>
+          <div class="sys-text">
+            <strong>[FRACTURE WALK]</strong> — <span style="color:var(--dim)">Passive / Active</span><br>
+            The user can enter and exit Fracture Gates without a Hunter's license — and without dying.<br><br>
+            <span style="color:var(--red);font-size:0.7em;letter-spacing:3px">WARNING: NO OTHER REGISTERED ABILITY MATCHES THIS TYPE.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"><span>End of Chapter 01</span></div>
+
+  <!-- ── EPILOGUE PANELS ────────────────────────────── -->
+  <div class="pg layout-three">
+    <div class="panel">
+      <div class="scene" style="background:#06060c"></div>
+      <div class="panel-inner" style="justify-content:center;align-items:center">
+        <div class="narration center" style="font-style:italic;background:transparent;border:none;color:var(--dim)">
+          The monster was gone.<br>The Hunters were gone.<br>Only Kai remained.
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="scene" style="background:#050510">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(26,144,255,0.08) 0%,transparent 70%)"></div>
+      </div>
+      <div class="panel-inner" style="justify-content:center;align-items:center">
+        <div class="bubble dark" style="text-align:center;border-color:var(--purple);color:var(--purple);box-shadow:0 0 16px rgba(123,47,255,0.4)">
+          From this moment, you are no longer E-Rank.<br><br>
+          You are <strong style="color:var(--white)">Unranked</strong>.
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="scene" style="background:#000">
+        <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bangers',cursive;font-size:5rem;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.1);letter-spacing:4px">∅</div>
+      </div>
+      <div class="panel-inner" style="justify-content:flex-end">
+        <div class="narration bottom" style="border-color:var(--red);font-style:italic">
+          He looked at his hand. A single blue crack ran across his palm — and it was smiling.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer class="manga-footer">
+  <span class="series-title-foot">FRACTURE BORN</span>
+  <div>Volume 1 · Chapter 01 · "The Broken Gate"</div>
+  <div style="margin-top:6px;color:#444">Original story · All characters fictional</div>
+  <a class="next-chapter-btn" href="#">Chapter 02 — Coming Soon</a>
+</footer>
+
+</body>
+</html>
